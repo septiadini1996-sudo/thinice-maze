@@ -27,7 +27,7 @@ export function drawMenuScreen(ctx, run, tick) {
     122, 522, 500, 16, PALETTE.teal, 'left', '800');
   drawCreamPanel(ctx, 682, 212, 250, 330);
   drawFitted(ctx, 'THE KEEPER', 807, 242, 220, 18, PALETTE.ink, 'center', '800');
-  drawSkaterKeeper(ctx, 807, 340, 1, tick, 2.1);
+  drawSkaterKeeper(ctx, 807, 344, 1, tick, 2.45);
   drawFitted(ctx, '12 tools · 36 badges', 807, 438, 220, 16, PALETTE.teal, 'center', '800');
   drawFitted(ctx, '360 shells · 360 stars', 807, 464, 220, 16, PALETTE.teal, 'center', '800');
   ctx.beginPath();

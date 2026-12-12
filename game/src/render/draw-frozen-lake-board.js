@@ -8,6 +8,7 @@ import { drawBrokenHole } from './draw-broken-hole.js';
 import { drawExitFlag } from './draw-exit-flag.js';
 import { drawSkaterKeeper } from './draw-skater-keeper.js';
 import { drawSnowSparkleOnWalls } from './draw-snow-sparkle-on-walls.js';
+import { drawLanternLightSweep } from './draw-lantern-light-sweep.js';
 export function drawFrozenLakeBoard(ctx, run, tick) {
   const tile = tileSize(run.maze.width, run.maze.height);
   ctx.save();
@@ -36,6 +37,7 @@ export function drawFrozenLakeBoard(ctx, run, tick) {
     drawCrackLines(ctx, c.cx, c.cy, tile.w, tile.h, (x + y) % 2 === 0);
   }
   drawGlowingCracksBehindSkater(ctx, run, tile, tick);
+  drawLanternLightSweep(ctx, run, tile, tick);
   const exitC = tileCenter(run.exit.x, run.exit.y, tile);
   ctx.save();
   ctx.globalAlpha = 0.3 + 0.12 * Math.sin(tick / 300);
@@ -46,5 +48,5 @@ export function drawFrozenLakeBoard(ctx, run, tick) {
   ctx.restore();
   drawExitFlag(ctx, exitC.cx, exitC.cy, tick);
   const playerC = tileCenter(run.player.x, run.player.y, tile);
-  drawSkaterKeeper(ctx, playerC.cx, playerC.cy - 7, run.facing, tick, 1.42);
+  drawSkaterKeeper(ctx, playerC.cx, playerC.cy - 9, run.facing, tick, 1.74);
 }

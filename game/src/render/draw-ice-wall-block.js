@@ -7,12 +7,27 @@ function washNoise(x, y, salt) {
 }
 
 export function drawIceWallBlock(ctx, x, y, w, h) {
-  const lift = 8;
+  const lift = 11;
   const top = y - lift;
   const seedX = Math.round(x / Math.max(1, w));
   const seedY = Math.round(y / Math.max(1, h));
 
+  // Deep cast shadow thrown down and to the right onto the corridor ice,
+  // layered in three soft steps so the wall stands proud of the floor.
+  ctx.fillStyle = 'rgba(6,28,52,0.16)';
+  ctx.fillRect(x + 7, y + 9, w + 1, h);
+  ctx.fillStyle = 'rgba(6,28,52,0.22)';
+  ctx.fillRect(x + 4.5, y + 6, w + 1, h);
+  ctx.fillStyle = 'rgba(5,24,46,0.3)';
+  ctx.fillRect(x + 2.5, y + 3.5, w + 1, h);
+
   ctx.fillStyle = PALETTE.wallFace;
+  ctx.fillRect(x, y + h - lift, w + 1, lift + 1);
+  // The south face in deep shade, darker toward the ice line.
+  const faceShade = ctx.createLinearGradient(x, y + h - lift, x, y + h + 1);
+  faceShade.addColorStop(0, 'rgba(10,40,68,0.25)');
+  faceShade.addColorStop(1, 'rgba(4,20,40,0.78)');
+  ctx.fillStyle = faceShade;
   ctx.fillRect(x, y + h - lift, w + 1, lift + 1);
 
   const body = ctx.createLinearGradient(x, top, x + w, y + h - lift);
@@ -80,6 +95,20 @@ export function drawIceWallBlock(ctx, x, y, w, h) {
       : 'rgba(7,34,58,0.22)';
     ctx.fill();
   }
+  // Inner bevel: light catches the north-west rim, the south-east sinks
+  // into deep blue shade, so every block reads as a raised slab of ice.
+  const bevelShade = ctx.createLinearGradient(x, top, x + w, y + h - lift);
+  bevelShade.addColorStop(0, 'rgba(220,242,252,0.22)');
+  bevelShade.addColorStop(0.42, 'rgba(220,242,252,0)');
+  bevelShade.addColorStop(0.78, 'rgba(4,22,44,0.18)');
+  bevelShade.addColorStop(1, 'rgba(3,16,34,0.52)');
+  ctx.fillStyle = bevelShade;
+  ctx.fillRect(x, top, w + 1, h);
+  const footShade = ctx.createLinearGradient(x, y + h - lift - h * 0.34, x, y + h - lift);
+  footShade.addColorStop(0, 'rgba(3,16,34,0)');
+  footShade.addColorStop(1, 'rgba(3,16,34,0.55)');
+  ctx.fillStyle = footShade;
+  ctx.fillRect(x, y + h - lift - h * 0.34, w + 1, h * 0.34);
   ctx.restore();
 
   ctx.beginPath();
@@ -107,4 +136,17 @@ export function drawIceWallBlock(ctx, x, y, w, h) {
   ctx.lineTo(x + w, top + 5);
   ctx.stroke();
   ctx.restore();
+  // Hard east arris in deep shade against the lit west rim: the slab edge.
+  ctx.strokeStyle = 'rgba(3,18,38,0.85)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x + w - 0.5, top + 4);
+  ctx.lineTo(x + w - 0.5, y + h - 1);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(235,248,255,0.8)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(x + 1, top + 4);
+  ctx.lineTo(x + 1, y + h - lift - 2);
+  ctx.stroke();
 }
