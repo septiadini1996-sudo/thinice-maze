@@ -1,5 +1,6 @@
 // The skater keeper: teal coat, red scarf, lantern, skates on the ice.
 import { PALETTE } from '../config/palette-ink-wash-ice.js';
+import { drawPainterlyFigureWash } from './draw-painterly-figure-wash.js';
 export function drawSkaterKeeper(ctx, cx, cy, facing, tick, scale = 1) {
   const bob = Math.sin(tick / 240) * 1.6;
   ctx.save();
@@ -153,5 +154,6 @@ export function drawSkaterKeeper(ctx, cx, cy, facing, tick, scale = 1) {
   ctx.beginPath(); ctx.arc(22, 5.4, 1.15, 0, Math.PI * 2);
   ctx.fillStyle = '#fff6cf';
   ctx.fill();
+  drawPainterlyFigureWash(ctx, tick);
   ctx.restore();
 }

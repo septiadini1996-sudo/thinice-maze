@@ -1,6 +1,7 @@
 // Ink-wash night sky behind the frozen lake.
 import { PALETTE } from '../config/palette-ink-wash-ice.js';
 import { STAGE } from '../config/board-geometry.js';
+import { drawInkWashMountains } from './draw-ink-wash-mountains.js';
 export function drawInkWashSky(ctx, tick) {
   const grad = ctx.createLinearGradient(0, 0, 0, STAGE.height);
   grad.addColorStop(0, PALETTE.skyTop);
@@ -40,4 +41,5 @@ export function drawInkWashSky(ctx, tick) {
     ctx.fillRect(x, y, 2, 2);
   }
   ctx.globalAlpha = 1;
+  drawInkWashMountains(ctx);
 }

@@ -1,5 +1,6 @@
 // Cream paper panel with a teal binding edge and soft shadow.
 import { PALETTE } from '../config/palette-ink-wash-ice.js';
+import { drawPaperGrainOnPanel } from './draw-paper-grain-on-panel.js';
 export function drawCreamPanel(ctx, x, y, w, h, radius = 12) {
   ctx.save();
   ctx.shadowColor = 'rgba(4,24,40,0.45)';
@@ -10,6 +11,7 @@ export function drawCreamPanel(ctx, x, y, w, h, radius = 12) {
   ctx.fillStyle = PALETTE.cream;
   ctx.fill();
   ctx.shadowColor = 'transparent';
+  drawPaperGrainOnPanel(ctx, x, y, w, h, radius);
   ctx.lineWidth = 2.5;
   ctx.strokeStyle = PALETTE.teal;
   ctx.stroke();
