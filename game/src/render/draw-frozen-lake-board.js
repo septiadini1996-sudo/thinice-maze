@@ -9,6 +9,7 @@ import { drawExitFlag } from './draw-exit-flag.js';
 import { drawSkaterKeeper } from './draw-skater-keeper.js';
 import { drawSnowSparkleOnWalls } from './draw-snow-sparkle-on-walls.js';
 import { drawLanternLightSweep } from './draw-lantern-light-sweep.js';
+import { drawInkWashCorridorTexture } from './draw-ink-wash-corridor-texture.js';
 export function drawFrozenLakeBoard(ctx, run, tick) {
   const tile = tileSize(run.maze.width, run.maze.height);
   ctx.save();
@@ -19,7 +20,10 @@ export function drawFrozenLakeBoard(ctx, run, tick) {
   ctx.restore();
   for (let y = 0; y < run.maze.height; y++) for (let x = 0; x < run.maze.width; x++) {
     const px = BOARD.x + x * tile.w, py = BOARD.y + y * tile.h;
-    if (run.maze.grid[y][x] === 0) drawCorridorIce(ctx, px, py, tile.w, tile.h, (x + y) % 3 === 0);
+    if (run.maze.grid[y][x] === 0) {
+      drawCorridorIce(ctx, px, py, tile.w, tile.h, (x + y) % 3 === 0);
+      drawInkWashCorridorTexture(ctx, px, py, tile.w, tile.h, x, y);
+    }
   }
   for (let y = 0; y < run.maze.height; y++) for (let x = 0; x < run.maze.width; x++) {
     const px = BOARD.x + x * tile.w, py = BOARD.y + y * tile.h;

@@ -6,8 +6,10 @@ import { drawFitted } from './text-measure-fit.js';
 import { drawSkaterKeeper } from './draw-skater-keeper.js';
 import { drawCatalogueFooter } from './draw-catalogue-footer.js';
 import { ALL_REACHES } from '../data/all-reaches-12.js';
+import { drawFallingSnow } from './draw-falling-snow.js';
 export function drawMenuScreen(ctx, run, tick) {
   drawInkWashSky(ctx, tick);
+  drawFallingSnow(ctx, tick);
   drawCreamPanel(ctx, 212, 36, 600, 150);
   drawFitted(ctx, 'THINICE', 512, 92, 560, 64, PALETTE.ink, 'center', '800');
   drawFitted(ctx, 'THE ICE REMEMBERS EVERY STEP', 512, 138, 560, 20, PALETTE.teal, 'center', '800');

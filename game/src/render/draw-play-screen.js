@@ -8,9 +8,11 @@ import { drawToolsHand } from './draw-tools-hand.js';
 import { drawKeycapButtons } from './draw-keycap-buttons.js';
 import { drawCatalogueFooter } from './draw-catalogue-footer.js';
 import { drawCallout, drawWrongTurnPanel } from './draw-callout-labels.js';
+import { drawFallingSnow } from './draw-falling-snow.js';
 export function drawPlayScreen(ctx, run, tick) {
   drawInkWashSky(ctx, tick);
   drawFrozenLakeBoard(ctx, run, tick);
+  drawFallingSnow(ctx, tick);
   drawCallout(ctx, run.calloutA, 250, 300, false);
   drawCallout(ctx, run.calloutB, 560, 430, true);
   drawHudPanel(ctx, run);
