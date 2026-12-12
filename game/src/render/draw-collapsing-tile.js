@@ -5,6 +5,9 @@ export function drawCollapsingTile(ctx, cx, cy, w, h, progress, tick) {
   const p = Math.max(0, Math.min(1, progress));
   const sink = p * h * 0.16;
   ctx.save();
+  ctx.beginPath();
+  ctx.rect(cx - w / 2 + 4, cy - h / 2 + 4, w - 8, h - 8);
+  ctx.clip();
   // Black water opening under the sheet, wider every step it chases you.
   ctx.beginPath();
   ctx.ellipse(cx, cy + sink * 0.4, w * (0.16 + p * 0.3), h * (0.14 + p * 0.28), 0, 0, Math.PI * 2);

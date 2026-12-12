@@ -9,10 +9,13 @@ export function drawGlowingCracksBehindSkater(ctx, run, tile, tick) {
   freshTrail.forEach((cell, index) => {
     const center = tileCenter(cell.x, cell.y, tile);
     const strength = 1 - index * 0.18;
-    const radiusX = tile.w * (0.52 - index * 0.035);
-    const radiusY = tile.h * (0.52 - index * 0.035);
+    const radiusX = tile.w * (0.4 - index * 0.03);
+    const radiusY = tile.h * (0.4 - index * 0.03);
 
     ctx.save();
+    ctx.beginPath();
+    ctx.rect(center.cx - tile.w / 2 + 5, center.cy - tile.h / 2 + 5, tile.w - 10, tile.h - 10);
+    ctx.clip();
     ctx.globalCompositeOperation = 'lighter';
     const glow = ctx.createRadialGradient(
       center.cx, center.cy, 2,
@@ -41,6 +44,9 @@ export function drawGlowingCracksBehindSkater(ctx, run, tile, tick) {
       { color: '#ffffff', width: 2.5 - index * 0.28, blur: 7 * pulse },
     ]) {
       ctx.save();
+      ctx.beginPath();
+      ctx.rect(center.cx - tile.w / 2 + 5, center.cy - tile.h / 2 + 5, tile.w - 10, tile.h - 10);
+      ctx.clip();
       ctx.strokeStyle = pass.color;
       ctx.lineWidth = Math.max(1.2, pass.width);
       ctx.lineCap = 'round';

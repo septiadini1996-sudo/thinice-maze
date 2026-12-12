@@ -3,6 +3,9 @@ import { PALETTE } from '../config/palette-ink-wash-ice.js';
 export function drawBrokenHole(ctx, cx, cy, w, h) {
   ctx.save();
   ctx.beginPath();
+  ctx.rect(cx - w / 2 + 4, cy - h / 2 + 4, w - 8, h - 8);
+  ctx.clip();
+  ctx.beginPath();
   ctx.ellipse(cx, cy, w * 0.42, h * 0.4, 0, 0, Math.PI * 2);
   ctx.fillStyle = PALETTE.broken;
   ctx.fill();

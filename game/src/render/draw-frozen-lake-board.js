@@ -35,14 +35,15 @@ export function drawFrozenLakeBoard(ctx, run, tick) {
   for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       const { px, py } = tileTopLeft(x, y, tile);
+      drawCorridorIce(ctx, px, py, tile.w, tile.h, (x + y) % 3 === 0);
       if (run.maze.grid[y][x] === 0) {
-        drawCorridorIce(ctx, px, py, tile.w, tile.h, (x + y) % 3 === 0);
         drawInkWashCorridorTexture(ctx, px, py, tile.w, tile.h, x, y);
       }
     }
     for (let x = x0; x <= x1; x++) {
       const key = x + ',' + y;
       const c = tileCenter(x, y, tile);
+      if (run.maze.grid[y][x] !== 0) continue;
       if (run.broken.has(key)) drawBrokenHole(ctx, c.cx, c.cy, tile.w, tile.h);
       else if (run.collapsing.has(key)) {
         drawCollapsingTile(ctx, c.cx, c.cy, tile.w, tile.h, run.collapsing.get(key), tick);
@@ -50,9 +51,20 @@ export function drawFrozenLakeBoard(ctx, run, tick) {
         drawCrackLines(ctx, c.cx, c.cy, tile.w, tile.h, (x + y) % 2 === 0);
       }
     }
+  }
+  drawGlowingCracksBehindSkater(ctx, run, tile, tick);
+  // Depth by row: walls of a row, then the keeper if standing in that
+  // row, then the next row's walls in front. The keeper is sized to
+  // fit inside one corridor tile, feet on the floor, never on a wall.
+  const playerRow = Math.round(view.y);
+  for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       const { px, py } = tileTopLeft(x, y, tile);
       if (run.maze.grid[y][x] === 1) drawIceWallBlock(ctx, px, py, tile.w, tile.h);
+    }
+    if (y === playerRow) {
+      const playerC = tileCenter(view.x, view.y, tile);
+      drawSkaterKeeper(ctx, playerC.cx, playerC.cy + 8, run.facing, tick, 0.95);
     }
   }
   drawSnowSparkleOnWalls(ctx, run, tile, BOARD);
@@ -70,10 +82,6 @@ export function drawFrozenLakeBoard(ctx, run, tick) {
     ctx.restore();
     drawExitFlag(ctx, exitC.cx, exitC.cy, tick);
   }
-  drawGlowingCracksBehindSkater(ctx, run, tile, tick);
-  // Keeper drawn whole but small: head below the snow cap of the walls.
-  const playerC = tileCenter(view.x, view.y, tile);
-  drawSkaterKeeper(ctx, playerC.cx, playerC.cy + 10, run.facing, tick, 1.25);
   drawFogOfWar(ctx, run, tile, tick);
   drawLanternLightSweep(ctx, run, tile, tick);
   ctx.restore();

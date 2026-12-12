@@ -1,8 +1,13 @@
 // White crack lines with a dark ink edge, spreading behind the skater.
 export function drawCrackLines(ctx, cx, cy, w, h, variant) {
   ctx.save();
+  // Cracks live on the corridor floor only: clipped well inside the
+  // tile so no branch can ever climb onto a neighbouring wall.
+  ctx.beginPath();
+  ctx.rect(cx - w / 2 + 5, cy - h / 2 + 5, w - 10, h - 10);
+  ctx.clip();
   ctx.fillStyle = 'rgba(70,150,200,0.5)';
-  ctx.fillRect(cx - w / 2, cy - h / 2, w, h);
+  ctx.fillRect(cx - w / 2 + 5, cy - h / 2 + 5, w - 10, h - 10);
   const lines = [
     [[-0.42, -0.3], [-0.12, -0.05], [0.08, -0.28], [0.4, -0.1]],
     [[-0.4, 0.32], [-0.05, 0.08], [0.18, 0.3], [0.44, 0.05]],

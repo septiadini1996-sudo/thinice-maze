@@ -58,5 +58,10 @@ check('cover cracks 11 behind', cover.cracksBehind === 11);
 const won = stageWonRun(createRun(85));
 check('won map 96% filled', won.mapPct === 96);
 check('won score positive', runScore(won).total > 0);
+const floorOnly = [...cover.cracked, ...cover.broken, ...cover.collapsing.keys()]
+  .every(key => { const [x, y] = key.split(',').map(Number); return cover.maze.grid[y][x] === 0; });
+check('cracks only on corridor floor', floorOnly);
+check('keeper stands on corridor floor', cover.maze.grid[cover.player.y][cover.player.x] === 0);
+check('keeper fits inside one tile', 62 * 0.95 < tile.h && 60 * 0.95 < tile.w);
 console.log(passed + '/' + (passed + failed) + ' selftests passed');
 if (failed) process.exitCode = 1;
