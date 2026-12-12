@@ -7,6 +7,7 @@ import { drawGlowingCracksBehindSkater } from './draw-glowing-cracks-behind-skat
 import { drawBrokenHole } from './draw-broken-hole.js';
 import { drawExitFlag } from './draw-exit-flag.js';
 import { drawSkaterKeeper } from './draw-skater-keeper.js';
+import { drawSnowSparkleOnWalls } from './draw-snow-sparkle-on-walls.js';
 export function drawFrozenLakeBoard(ctx, run, tick) {
   const tile = tileSize(run.maze.width, run.maze.height);
   ctx.save();
@@ -23,6 +24,7 @@ export function drawFrozenLakeBoard(ctx, run, tick) {
     const px = BOARD.x + x * tile.w, py = BOARD.y + y * tile.h;
     if (run.maze.grid[y][x] === 1) drawIceWallBlock(ctx, px, py, tile.w, tile.h);
   }
+  drawSnowSparkleOnWalls(ctx, run, tile, BOARD);
   for (const key of run.broken) {
     const [x, y] = key.split(',').map(Number);
     const c = tileCenter(x, y, tile);
