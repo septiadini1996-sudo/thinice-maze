@@ -1,4 +1,4 @@
-// Minimap that fills as you skate; EXIT and skater marked.
+// Minimap that fills as you skate; the EXIT is marked only once seen.
 import { PALETTE } from '../config/palette-ink-wash-ice.js';
 import { drawCreamPanel } from './draw-cream-panel.js';
 import { drawFitted } from './text-measure-fit.js';
@@ -20,8 +20,20 @@ export function drawMinimap(ctx, run, x, y, w, h, title) {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(mapX + gx * tw, mapY + gy * th, tw, 2);
   }
-  ctx.fillStyle = PALETTE.red;
-  ctx.fillRect(mapX + run.exit.x * tw - 2, mapY + run.exit.y * th - 2, tw + 4, th + 4);
+  if (run.exitSeen) {
+    ctx.fillStyle = PALETTE.red;
+    ctx.fillRect(mapX + run.exit.x * tw - 2, mapY + run.exit.y * th - 2, tw + 4, th + 4);
+  }
+  for (const key of run.broken) {
+    const [gx, gy] = key.split(',').map(Number);
+    ctx.fillStyle = '#07304a';
+    ctx.fillRect(mapX + gx * tw, mapY + gy * th, tw, th);
+  }
+  // Entrance gate marker: where the keeper came in, always remembered.
+  ctx.fillStyle = '#6b4423';
+  ctx.fillRect(mapX + run.start.x * tw - 2, mapY + run.start.y * th - 2, tw + 4, th + 4);
+  ctx.fillStyle = '#ffd977';
+  ctx.fillRect(mapX + run.start.x * tw + tw * 0.3, mapY + run.start.y * th + th * 0.3, tw * 0.4, th * 0.4);
   ctx.beginPath();
   ctx.arc(mapX + (run.player.x + 0.5) * tw, mapY + (run.player.y + 0.5) * th, 5, 0, Math.PI * 2);
   ctx.fillStyle = PALETTE.gold;

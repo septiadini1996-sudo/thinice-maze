@@ -12,6 +12,8 @@ import { FEATURED_LAKES } from '../data/featured-lakes-48.js';
 import { runScore } from '../core/run-score-formula.js';
 import { stageCoverRun } from '../shots/stage-cover-run.js';
 import { stageWonRun } from '../shots/stage-won-run.js';
+import { advanceView } from '../core/run-view-advance.js';
+import { tileSize } from '../config/board-geometry.js';
 
 let passed = 0, failed = 0;
 function check(name, condition) {
@@ -39,6 +41,17 @@ for (let i = 1; i < route.length; i++) {
 }
 check('bot skates route to EXIT and wins', skater.won === true);
 check('cracks spread behind skater', skater.cracked.size + skater.broken.size > 0);
+check('collapse chases in sequence', skater.collapsing.size + skater.broken.size > 0);
+const fresh = createRun(85);
+check('EXIT hidden from start', fresh.exitSeen === false);
+const tile = tileSize(fresh.maze.width, fresh.maze.height);
+check('tiles large enough for footprint', tile.w >= 88 && tile.h >= 72);
+const glideRun = createRun(85);
+const firstStep = glideRun.route[1];
+movePlayer(glideRun, firstStep.x - 1, firstStep.y - 1);
+advanceView(glideRun, 95);
+const midGlide = Math.abs(glideRun.view.x - 1) + Math.abs(glideRun.view.y - 1);
+check('skater glides smoothly between tiles', midGlide > 0.2 && midGlide < 1);
 const cover = stageCoverRun(createRun(85));
 check('cover map 23% filled', cover.mapPct === 23);
 check('cover cracks 11 behind', cover.cracksBehind === 11);

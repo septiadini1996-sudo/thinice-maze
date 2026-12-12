@@ -14,7 +14,7 @@ export function drawPlayScreen(ctx, run, tick) {
   drawFrozenLakeBoard(ctx, run, tick);
   drawFallingSnow(ctx, tick);
   drawCallout(ctx, run.calloutA, 250, 300, false);
-  drawCallout(ctx, run.calloutB, 560, 430, true);
+  drawCallout(ctx, run.calloutB, 720, 356, true);
   drawHudPanel(ctx, run);
   drawDecisionBanner(ctx, run);
   drawMinimap(ctx, run, 750, 14, 256, 196, 'MAP FILLS AS YOU GO');

@@ -13,5 +13,5 @@ export function drawMapScreen(ctx, run, tick) {
   ctx.restore();
   drawMinimap(ctx, run, 212, 92, 600, 430, 'LAKE ' + run.lake.number + ' MAP — FILLS AS YOU GO');
   drawCreamPanel(ctx, 312, 536, 400, 52);
-  drawFitted(ctx, '[M] BACK TO THE ICE · EXIT IS THE RED SQUARE', 512, 563, 380, 15, PALETTE.ink, 'center', '800');
+  drawFitted(ctx, '[M] BACK TO THE ICE · EXIT APPEARS WHEN SEEN', 512, 563, 380, 15, PALETTE.ink, 'center', '800');
 }

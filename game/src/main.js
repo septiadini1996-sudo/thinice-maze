@@ -2,6 +2,7 @@
 import { STAGE } from './config/board-geometry.js';
 import { createRun } from './core/run-state-create.js';
 import { movePlayer } from './core/run-move-player.js';
+import { advanceView } from './core/run-view-advance.js';
 import { useActiveTool } from './core/tools-in-hand.js';
 import { mapFillPercent } from './core/map-fill-percent.js';
 import { drawPlayScreen } from './render/draw-play-screen.js';
@@ -46,6 +47,11 @@ function frame(now) {
   const dt = Math.min(100, now - lastTime);
   lastTime = now;
   if (run.screen === 'play' && !shot) run.timeMs += dt;
+  if (!advanceView(run, dt) && run.moveQueue.length && run.screen === 'play') {
+    const [dx, dy] = run.moveQueue.shift();
+    if (movePlayer(run, dx, dy)) playCrackSound();
+    run.mapPct = mapFillPercent(run.maze, run.visited);
+  }
   const scale = Math.min(canvas.width / STAGE.width, canvas.height / STAGE.height);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#0b2239';
@@ -72,8 +78,11 @@ function onAction(action) {
   startWindAmbience();
   const moves = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   if (moves[action] && run.screen === 'play') {
-    if (movePlayer(run, moves[action][0], moves[action][1])) playCrackSound();
-    run.mapPct = mapFillPercent(run.maze, run.visited);
+    if (run.glide && run.moveQueue.length < 3) run.moveQueue.push(moves[action]);
+    else if (!run.glide) {
+      if (movePlayer(run, moves[action][0], moves[action][1])) playCrackSound();
+      run.mapPct = mapFillPercent(run.maze, run.visited);
+    }
   }
   if (action === 'start' && run.screen === 'menu') freshRun(run.lake.number);
   if (action === 'map') run.screen = run.screen === 'map' ? 'play' : 'map';

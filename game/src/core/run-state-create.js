@@ -15,17 +15,18 @@ export function createRun(lakeNumber) {
   const maze = carveMaze(next, GRID.roomsX, GRID.roomsY);
   openExtraLoops(next, maze, type.loops);
   const start = { x: 1, y: 1 };
-  const exit = { x: maze.width - 2, y: maze.height - 8 };
+  const exit = { x: maze.width - 2, y: maze.height - 4 };
   return {
     screen: 'play', lake, type, maze, start, exit,
-    player: { ...start }, facing: 1,
+    player: { ...start }, view: { ...start }, glide: null, moveQueue: [],
+    facing: 1, exitSeen: false,
     route: solveMaze(maze, start, exit),
     visited: new Set(['1,1']), trail: [{ ...start }],
-    cracked: new Set(), broken: new Set(),
+    cracked: new Set(), collapsing: new Map(), broken: new Set(),
     steps: 0, wrong: 0, timeMs: 0, shells: 0, stars: 0,
     crackDelay: type.crackDelay, cracksBehind: type.crackDelay,
     tools: ALL_TOOLS.map(tool => ({ ...tool })), activeTool: 0,
-    message: 'Skate to the red EXIT flag.',
+    message: 'Find the EXIT. The walls hide it until you are close.',
     won: false, lost: false,
   };
 }

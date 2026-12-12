@@ -1,4 +1,5 @@
-// Low ink-wash ice wall: layered blue washes, rough snow, visible brush grain.
+// Tall ink-wash ice wall, higher than the keeper: layered blue washes,
+// rough snow cap, visible brush grain. Nobody sees over this.
 import { PALETTE } from '../config/palette-ink-wash-ice.js';
 
 function washNoise(x, y, salt) {
@@ -7,7 +8,7 @@ function washNoise(x, y, salt) {
 }
 
 export function drawIceWallBlock(ctx, x, y, w, h) {
-  const lift = 11;
+  const lift = 44;
   const top = y - lift;
   const seedX = Math.round(x / Math.max(1, w));
   const seedY = Math.round(y / Math.max(1, h));

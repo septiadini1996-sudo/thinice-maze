@@ -4,7 +4,8 @@
 import { BOARD, tileCenter } from '../config/board-geometry.js';
 
 export function drawLanternLightSweep(ctx, run, tile, tick) {
-  const player = tileCenter(run.player.x, run.player.y, tile);
+  const view = run.view || run.player;
+  const player = tileCenter(view.x, view.y, tile);
   const facing = run.facing >= 0 ? 1 : -1;
   // The lantern hangs ahead of the keeper's hand, a little below head height.
   const lampX = player.cx + facing * tile.w * 0.85;
@@ -19,7 +20,7 @@ export function drawLanternLightSweep(ctx, run, tile, tick) {
   ctx.globalCompositeOperation = 'screen';
 
   // Swinging cone of light thrown down the corridor ahead.
-  const coneLength = tile.w * 6.4;
+  const coneLength = tile.w * 4.2;
   const coneAngle = (facing > 0 ? 0 : Math.PI) + sweep * facing;
   const coneHalf = 0.42;
   const cone = ctx.createRadialGradient(lampX, lampY, 6, lampX, lampY, coneLength);
