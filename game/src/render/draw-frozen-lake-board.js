@@ -3,6 +3,7 @@ import { BOARD, tileSize, tileCenter } from '../config/board-geometry.js';
 import { drawCorridorIce } from './draw-corridor-ice.js';
 import { drawIceWallBlock } from './draw-ice-wall-block.js';
 import { drawCrackLines } from './draw-crack-lines.js';
+import { drawGlowingCracksBehindSkater } from './draw-glowing-cracks-behind-skater.js';
 import { drawBrokenHole } from './draw-broken-hole.js';
 import { drawExitFlag } from './draw-exit-flag.js';
 import { drawSkaterKeeper } from './draw-skater-keeper.js';
@@ -32,6 +33,7 @@ export function drawFrozenLakeBoard(ctx, run, tick) {
     const c = tileCenter(x, y, tile);
     drawCrackLines(ctx, c.cx, c.cy, tile.w, tile.h, (x + y) % 2 === 0);
   }
+  drawGlowingCracksBehindSkater(ctx, run, tile, tick);
   const exitC = tileCenter(run.exit.x, run.exit.y, tile);
   ctx.save();
   ctx.globalAlpha = 0.3 + 0.12 * Math.sin(tick / 300);
@@ -42,5 +44,5 @@ export function drawFrozenLakeBoard(ctx, run, tick) {
   ctx.restore();
   drawExitFlag(ctx, exitC.cx, exitC.cy, tick);
   const playerC = tileCenter(run.player.x, run.player.y, tile);
-  drawSkaterKeeper(ctx, playerC.cx, playerC.cy - 4, run.facing, tick, 1.05);
+  drawSkaterKeeper(ctx, playerC.cx, playerC.cy - 7, run.facing, tick, 1.42);
 }

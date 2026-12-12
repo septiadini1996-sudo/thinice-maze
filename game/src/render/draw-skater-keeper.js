@@ -5,9 +5,16 @@ export function drawSkaterKeeper(ctx, cx, cy, facing, tick, scale = 1) {
   ctx.save();
   ctx.translate(cx, cy + bob);
   ctx.scale(scale * facing, scale);
+  ctx.save();
+  ctx.globalAlpha = 0.34;
   ctx.beginPath();
-  ctx.ellipse(0, 20, 17, 5, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(20,70,110,0.35)';
+  ctx.arc(2, -2, 27, 0, Math.PI * 2);
+  ctx.fillStyle = '#bfeaff';
+  ctx.fill();
+  ctx.restore();
+  ctx.beginPath();
+  ctx.ellipse(0, 20, 19, 5.5, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(20,70,110,0.42)';
   ctx.fill();
   ctx.strokeStyle = '#33566e';
   ctx.lineWidth = 2.4;
@@ -23,6 +30,9 @@ export function drawSkaterKeeper(ctx, cx, cy, facing, tick, scale = 1) {
   ctx.closePath();
   ctx.fillStyle = PALETTE.coat;
   ctx.fill();
+  ctx.strokeStyle = 'rgba(4,38,45,0.72)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
   ctx.fillStyle = '#0a454a';
   ctx.fillRect(-11, 6, 23, 4);
   ctx.strokeStyle = PALETTE.coat;
